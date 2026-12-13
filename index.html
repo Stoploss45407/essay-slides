@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Is a Habit - Essay Slides</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, serif; background:#111827; color:#f9fafb; }
+  .slide { display:none; min-height:100vh; padding:80px 10vw 120px; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  .tag { font-size:.85rem; letter-spacing:3px; text-transform:uppercase; color:#fbbf24; margin-bottom:20px; }
+  h1 { font-size:3.4rem; line-height:1.15; }
+  h2 { font-size:2.6rem; line-height:1.2; margin-bottom:26px; }
+  li { font-size:1.5rem; line-height:1.6; margin:0 0 14px 26px; }
+  .notes { margin-top:44px; border-top:1px solid #374151; padding-top:18px; color:#9ca3af; font-size:1.05rem; display:none; }
+  .notes.show { display:block; }
+  .controls { position:fixed; bottom:0; left:0; right:0; display:flex; gap:10px; justify-content:center; padding:18px; background:rgba(17,24,39,.92); }
+  .controls button { background:#374151; color:#f9fafb; border:none; padding:12px 24px; border-radius:10px; font-family:inherit; font-size:1rem; cursor:pointer; }
+  .controls button:hover { background:#4b5563; }
+  .controls .count { align-self:center; color:#9ca3af; }
+  @media print { .controls { display:none; } .slide { display:flex !important; page-break-after:always; min-height:auto; height:100vh; } .notes { display:block; } }
+  @page { size:1280px 800px; margin:0; }
+</style></head><body>
+
+<section class="slide active"><div class="tag">Essay to slides</div>
+<h1>Quality Is a Habit, Not a Score</h1>
+<p style="margin-top:24px;font-size:1.4rem;color:#d1d5db">What five years of evaluating AI models taught me about doing careful work.</p>
+<div class="notes">Speaker notes: Open with the thesis. A quality score is a snapshot; the habit behind it is the real asset.</div></section>
+
+<section class="slide"><div class="tag">The trap</div><h2>Scores invite gaming</h2>
+<ul><li>Chase the metric, miss the point</li><li>Fast answers beat right answers</li><li>Errors hide in the average</li></ul>
+<div class="notes">Speaker notes: When a number becomes the target, people optimize the number. Evaluation work shows this daily.</div></section>
+
+<section class="slide"><div class="tag">The habit</div><h2>Verify before you claim</h2>
+<ul><li>Read the source, not the summary</li><li>Check the date, not just the time</li><li>Say unverified when it is</li></ul>
+<div class="notes">Speaker notes: Three small checks that prevent most public mistakes. Each takes under a minute.</div></section>
+
+<section class="slide"><div class="tag">The evidence</div><h2>Small checks, big saves</h2>
+<ul><li>One wrong deadline wastes a day</li><li>One stale number breaks trust</li><li>Counts prove a sweep is done</li></ul>
+<div class="notes">Speaker notes: Trust is spent fastest by claiming work is complete while the other person can see it is not.</div></section>
+
+<section class="slide"><div class="tag">The practice</div><h2>Make care repeatable</h2>
+<ul><li>Write the checklist once</li><li>Run it the same way daily</li><li>Fix the process, not the person</li></ul>
+<div class="notes">Speaker notes: A habit you can repeat on a tired day beats brilliance you can only do on a good day.</div></section>
+
+<section class="slide"><div class="tag">The close</div><h2>Quality compounds</h2>
+<ul><li>Trust builds one verified claim at a time</li><li>The score follows the habit</li><li>Start with the next small check</li></ul>
+<div class="notes">Speaker notes: Close by returning to the thesis and inviting one concrete check today.</div></section>
+
+<div class="controls">
+  <button id="prev">Previous</button>
+  <span class="count" id="count">1 / 6</span>
+  <button id="next">Next</button>
+  <button id="notesBtn">Speaker notes</button>
+  <button id="exportBtn">Export PDF</button>
+</div>
+<script>
+let i = 0;
+const slides = document.querySelectorAll('.slide');
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+}
+document.getElementById('next').onclick = () => show(i + 1);
+document.getElementById('prev').onclick = () => show(i - 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') show(i + 1);
+  if (e.key === 'ArrowLeft') show(i - 1);
+});
+document.getElementById('notesBtn').onclick = () => {
+  document.querySelectorAll('.notes').forEach(n => n.classList.toggle('show'));
+};
+document.getElementById('exportBtn').onclick = () => window.print();
+show(0);
+</script>
+</body></html>
